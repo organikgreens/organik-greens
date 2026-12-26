@@ -19,7 +19,7 @@ export default function LatestArticles({ config = {}, labels = {} }) {
     let off = false;
     supabase
       .from('posts')
-      .select('slug, title, excerpt, category, emoji, read_time, thumbnail, cover_image')
+      .select('slug, title, excerpt, category, emoji, read_time, thumbnail, cover_image, first_image')
       .eq('published', true)
       .order('published_at', { ascending: false })
       .limit(60)

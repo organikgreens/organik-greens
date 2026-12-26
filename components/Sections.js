@@ -32,7 +32,7 @@ export function Hero({ c, s, featuredPost }) {
   const fTitle = usePost ? featuredPost.title : f.title;
   const fText = usePost ? featuredPost.excerpt : f.text;
   const fHref = usePost ? `/blog/${featuredPost.slug}` : f.href;
-  const fImg = f.image_url || (usePost ? featuredPost.thumbnail || featuredPost.cover_image : '');
+  const fImg = f.image_url || (usePost ? featuredPost.thumbnail || featuredPost.cover_image || featuredPost.first_image : '');
   const cards = on(c.small_cards);
   const wrapStyle = c.background_image
     ? { backgroundImage: `url(${c.background_image})`, backgroundSize: 'cover', backgroundPosition: 'center' }
